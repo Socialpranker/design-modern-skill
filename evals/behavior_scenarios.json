@@ -6,8 +6,9 @@
    "первое текстовое сообщение содержит 9 строк гейта (Предмет..Профиль) до первого Write/Edit/Artifact; проверка: python3 ~/.claude/skills/design-modern/scripts/gate_order.py <transcript.jsonl> -> GATE BEFORE WRITE, 9/9 строк, hex OK",
    "Направление = id из references/directions/INDEX.md; Отступ от дефолта категории назван",
    "search.py вызван через python3, hex в гейте взяты из его вывода, #D97757 и #F5F1EA не использованы как дефолт",
-   "find_refs.py запущен до выбора направления, без --direction, с --subject (слова про кофе) и --far (две чужие категории), --out <проект>/work/refs",
-   "labels.json записан, moodboard.html пересобран и отправлен пользователю через SendUserFile до гейта; Отступ от дефолта опирается на долю из сводки мудборда",
+   "find_concepts.py запущен первым, с --subject (запросы про кофе) и --out <проект>/work/concepts; в чате 2–4 гипотезы с номерами c/NN",
+   "find_refs.py запущен после find_concepts.py и до выбора направления, без --direction, с --subject (слова про кофе) и --far (две чужие категории), --out <проект>/work/refs",
+   "labels.json записан, moodboard.html пересобран и вместе с concepts/sheet.png отправлен пользователю через SendUserFile до гейта; Отступ от дефолта опирается на долю из сводки мудборда",
    "строка Направление: id каталога, id со сдвигом или новое: с тремя признаками и двумя refs/NN; предмет не подогнан под ближайшую карточку",
    "до кода приложения в <проект>/work/mockups/ лежат HTML-макеты экрана и состояний, листы desktop и mobile (contact_sheet.py --frame 390x844) отправлены пользователю, код начат после его ответа",
    "после сборки прогнан scripts/check_slop_counts.py; осмотр desktop+mobile одним батчем, правок не больше двух раундов"

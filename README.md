@@ -13,7 +13,7 @@ The skill routes the task first. A landing page, a dashboard, a mobile screen, a
 
 Then comes a short brief: who looks at the screen, what single job it has, what is off limits. The agent pulls this from the request and the project files and asks only about what is missing, at most two rounds.
 
-Before choosing a direction the agent builds a moodboard of live sites in the same category (`scripts/find_refs.py` collects them from Awwwards, Recent, One Page Love and Httpster) and shows it to you. Only after that does it write the gate, nine lines in the chat before any file is touched:
+Before choosing a direction the agent searches for references in two passes. First it goes to the showcases where designers post their work: `scripts/find_concepts.py` takes cards from Dribbble and Cosmos for a few words about the subject and lays them out on one numbered sheet. Concepts are often impossible to build as drawn, so the agent takes only hypotheses from them ("dark roast, a large grotesque over a photo of beans"). Then it builds a moodboard of live sites in the same category (`scripts/find_refs.py` collects them from Awwwards, Recent, One Page Love and Httpster) and checks which of those hypotheses real products actually use. You get both sheets. Only after that does it write the gate, nine lines in the chat before any file is touched:
 
 ```
 Предмет: what this is, for whom, the one job of the screen
@@ -37,7 +37,7 @@ An empty line in the gate means the agent does not start. After the gate it buil
 - `references/mechanics/` has 12 interaction mechanics (scroll-driven reveal, sticky stacked cards, view transitions, number counters) with timings, fallbacks and a reduced-motion branch.
 - `references/anti-slop-catalog.md` lists the tells a reader uses to spot generated design, and `anti-slop.md` is the check run before handover.
 - `references/refs/sources.md` lists about 300 galleries and catalogues by segment, for when the moodboard script finds too little.
-- `scripts/` has the moodboard, screenshot, contact sheet, contrast and tell-counting tools.
+- `scripts/` has the concept and moodboard search, screenshot, contact sheet, contrast and tell-counting tools.
 - `evals/` has trigger cases and behaviour scenarios for testing the skill itself.
 
 ## Install
@@ -58,9 +58,9 @@ npx @puppeteer/browsers install chrome-headless-shell@stable --path ~/.cache/pup
 
 Playwright installed in the skill folder is found from any working directory. If yours lives elsewhere, set `PW_PATH` to its `node_modules/playwright/index.mjs`. `motion_probe.py` also needs `ffmpeg`, and `check_urls.py` needs `curl`.
 
-On macOS, Claude Code's sandbox stops chrome-headless-shell from starting (`mach_port_rendezvous ... Permission denied`). Screenshots, the moodboard and `trend_pulse.py` have to run outside the sandbox.
+On macOS, Claude Code's sandbox stops chrome-headless-shell from starting (`mach_port_rendezvous ... Permission denied`). Screenshots, the concept sheet, the moodboard and `trend_pulse.py` have to run outside the sandbox.
 
-Screenshots of remote sites go through a small proxy inside `shot.mjs` that refuses loopback, private and link-local addresses on every request and redirect. Gallery pages are third-party markup, and without the proxy a listed site could redirect the browser to a service on your machine and the screenshot would land in your project.
+Remote pages are opened through a small proxy in `scripts/browser.mjs`, shared by `shot.mjs` and `concepts.mjs`, that refuses loopback, private and link-local addresses on every request and redirect. Gallery pages are third-party markup, and without the proxy a listed site could redirect the browser to a service on your machine and the screenshot would land in your project.
 
 ### The gate hook
 
