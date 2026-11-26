@@ -48,7 +48,19 @@ git clone https://github.com/Socialpranker/design-modern-skill ~/.claude/skills/
 
 The spec line of the gate is filled from the style search of [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), so install it next to this one in `~/.claude/skills/ui-ux-pro-max`. Without it the agent has to name every hex value itself, and the skill tells it not to. The skill was used with its v2.15 release, including the `gsap` search domain the mechanics cards query.
 
-The scripts need Python 3 and, for screenshots and the moodboard, Node with `playwright` and `chrome-headless-shell` in `~/.cache/puppeteer` (`npx @puppeteer/browsers install chrome-headless-shell@stable`). Point `PW_PATH` at `node_modules/playwright/index.mjs` if Playwright is not installed in the current folder.
+The scripts need Python 3 with Pillow and numpy, and Node for screenshots and the moodboard. Install the rest once:
+
+```bash
+python3 -m pip install pillow numpy
+cd ~/.claude/skills/design-modern && npm install --no-save playwright
+npx @puppeteer/browsers install chrome-headless-shell@stable --path ~/.cache/puppeteer
+```
+
+Playwright installed in the skill folder is found from any working directory. If yours lives elsewhere, set `PW_PATH` to its `node_modules/playwright/index.mjs`. `motion_probe.py` also needs `ffmpeg`, and `check_urls.py` needs `curl`.
+
+On macOS, Claude Code's sandbox stops chrome-headless-shell from starting (`mach_port_rendezvous ... Permission denied`). Screenshots, the moodboard and `trend_pulse.py` have to run outside the sandbox.
+
+Screenshots of remote sites go through a small proxy inside `shot.mjs` that refuses loopback, private and link-local addresses on every request and redirect. Gallery pages are third-party markup, and without the proxy a listed site could redirect the browser to a service on your machine and the screenshot would land in your project.
 
 ### The gate hook
 
